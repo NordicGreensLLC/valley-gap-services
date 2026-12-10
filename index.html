@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Valley Gap Services LLC | Lawn Care, Fall Cleanup &amp; Concrete in Slatington, PA</title>
+<meta name="description" content="Valley Gap Services LLC: lawn care, fall cleanup, concrete walkways, concrete clean &amp; seal, handyman and landscape work in Slatington and the Lehigh Valley. Nextdoor Neighborhood Favorite 2024 &amp; 2025. Call or text (484) 350-9466.">
+<meta name="theme-color" content="#014baa">
+<link rel="canonical" href="https://valley-gap-services.onrender.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Valley Gap Services LLC">
+<meta property="og:title" content="Valley Gap Services LLC | Lawn Care, Fall Cleanup &amp; Concrete in Slatington, PA">
+<meta property="og:description" content="More than just lawn care. Seasonal outdoor maintenance, concrete and handyman services in the Lehigh Valley. Quality Solutions, Delivered With Pride!">
+<meta property="og:url" content="https://valley-gap-services.onrender.com/">
+<meta property="og:image" content="https://valley-gap-services.onrender.com/assets/img/og-image.jpg">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@200;300;400;500;600&family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/fx/tall-grass.webp">
+<link rel="stylesheet" href="assets/css/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LandscapingBusiness",
+  "name": "Valley Gap Services LLC",
+  "url": "https://valley-gap-services.onrender.com/",
+  "logo": "https://valley-gap-services.onrender.com/assets/img/logo-official.webp",
+  "image": "https://valley-gap-services.onrender.com/assets/img/og-image.jpg",
+  "telephone": "+1-484-350-9466",
+  "email": "valleygapservices@gmail.com",
+  "slogan": "Quality Solutions, Delivered With Pride!",
+  "foundingDate": "2021",
+  "description": "Lawn care, fall cleanup, concrete walkways and sidewalks, concrete clean and seal, handyman, landscape and masonry services in Slatington and the Lehigh Valley, PA.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "1260 Oakhurst Drive",
+    "addressLocality": "Slatington",
+    "addressRegion": "PA",
+    "postalCode": "18080",
+    "addressCountry": "US"
+  },
+  "areaServed": [
+    {"@type": "Place", "name": "Lehigh Valley, PA"},
+    {"@type": "City", "name": "Slatington, PA"},
+    {"@type": "City", "name": "Walnutport, PA"},
+    {"@type": "City", "name": "Northampton, PA"},
+    {"@type": "City", "name": "Macungie, PA"}
+  ],
+  "award": ["Nextdoor Neighborhood Favorite 2024", "Nextdoor Neighborhood Favorite 2025"],
+  "sameAs": [
+    "https://www.facebook.com/valleygapservices",
+    "https://nextdoor.com/pages/valley-gap-services-llc-slatington-pa/"
+  ],
+  "knowsAbout": ["Lawn care", "Fall cleanup", "Concrete walkways", "Concrete clean and seal", "Handyman services", "Landscape", "Masonry"]
+}
+</script>
+</head>
+<body>
+<!-- Living background: tall grass + mowed stripes (WebGL) -->
+<div class="bg" aria-hidden="true">
+  <canvas id="field"></canvas>
+  <div class="bg-fallback"></div>
+  <div class="bg-shade"></div>
+</div>
+<!-- Mower that follows the cursor (desktop) / auto-mows on scroll (touch) -->
+<div class="mower" id="mower" aria-hidden="true">
+  <img class="mower-shadow" src="assets/fx/mower.webp" alt="">
+  <img class="mower-body" src="assets/fx/mower.webp" alt="">
+</div>
+<canvas class="clippings" id="clippings" aria-hidden="true"></canvas>
+
+<a class="skip" href="#services">Skip to services</a>
+
+<header class="nav" id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#home" aria-label="Valley Gap Services LLC, back to top">
+      <img src="assets/img/logo-official.webp" alt="" width="56" height="56">
+      <span class="brand-text"><b>Valley Gap</b><small>Services LLC</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#work">Our Work</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#area">Service Area</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-call nav-call" href="tel:+14843509466">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.4 11.4 0 0 0 .57 3.6 1 1 0 0 1-.25 1z"/></svg>
+      <span>(484) 350-9466</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-menu" id="mobileMenu" hidden>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#about">About</a>
+    <a href="#work">Our Work</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#area">Service Area</a>
+    <a href="#contact">Contact</a>
+    <a class="btn btn-call" href="tel:+14843509466">Call (484) 350-9466</a>
+  </div>
+</header>
+
+<main>
+<!-- ============ 1. HERO ============ -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow pop" data-anim="drop"><span class="star">★</span> Nextdoor Neighborhood Favorite 2024 &amp; 2025</p>
+      <h1 class="hero-title pop" data-anim="grow">
+        <span class="ht-small">Slatington, PA &middot; Est. 2021</span>
+        <span class="tl">Valley Gap</span><span class="tl"><em>Services</em> LLC</span>
+      </h1>
+      <p class="hero-tag pop" data-anim="tilt">“Quality Solutions, Delivered With Pride!”</p>
+      <p class="hero-lead pop" data-anim="rise">Lawn care, fall cleanup, concrete and handyman work across the Lehigh Valley. <b>More than just lawn care</b>, ask us about transforming your yard into an escape for your entire family!</p>
+      <div class="hero-cta pop" data-anim="bounce">
+        <a class="btn btn-primary" href="tel:+14843509466">Call (484) 350-9466</a>
+        <a class="btn btn-ghost" href="sms:+14843509466">Text us</a>
+        <a class="btn btn-ghost" href="mailto:valleygapservices@gmail.com">Email us</a>
+      </div>
+      <p class="mow-hint pop" data-anim="rise" id="mowHint"><span class="mow-hint-icon">🖱️</span> Move your mouse: the mower follows behind and cuts stripes in the grass!</p>
+    </div>
+    <div class="hero-art pop" data-anim="swing">
+      <div class="hero-logo-ring">
+        <img src="assets/img/logo-official.webp" alt="Valley Gap Services LLC official logo: charcoal mountains and royal-blue rooftops with a gold sun, 'Quality Solutions, Delivered With Pride!', Estd. 2021" width="500" height="500">
+      </div>
+      <div class="hero-badge">
+        <b>32</b><span>Nextdoor<br>faves</span>
+      </div>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#services" aria-label="Scroll to services"><span></span></a>
+</section>
+
+<!-- ============ 2. SERVICES ============ -->
+<section class="section" id="services">
+  <div class="wrap">
+    <header class="sec-head pop" data-anim="rise">
+      <p class="kicker">What we do</p>
+      <h2>Our Services</h2>
+      <p class="sec-sub">We know what your property needs, allow us to help with all of your seasonal outdoor maintenance needs and more!</p>
+    </header>
+    <div class="cards svc-grid">
+      <article class="card svc pop" data-anim="bounce">
+        <div class="svc-icon" aria-hidden="true">🌿</div>
+        <h3>Lawn Care</h3>
+        <p>Mowing and lawn care for small or large yards. <i>Grass season? Call or text to schedule!</i></p>
+      </article>
+      <article class="card svc pop" data-anim="tilt">
+        <div class="svc-icon" aria-hidden="true">🍂</div>
+        <h3>Fall Cleanup</h3>
+        <p><b>Leaf Clean-up:</b> Clear away fallen leaves, branches, and other debris that can smother your lawn and create an unhealthy environment. We can remove or mulch depending on preference!</p>
+      </article>
+      <article class="card svc pop" data-anim="grow">
+        <div class="svc-icon" aria-hidden="true">🧱</div>
+        <h3>Concrete</h3>
+        <p>Sidewalks, walkways and concrete patios, poured and finished. <i>“Another walkway down!”</i></p>
+      </article>
+      <article class="card svc pop" data-anim="bounce">
+        <div class="svc-icon" aria-hidden="true">✂️</div>
+        <h3>Bush &amp; Shrub Trimming</h3>
+        <p>Prevent overgrown, out of shape and unhealthy plant growth with proper trimming and pruning! We take care of grasses and some smaller trees too!</p>
+      </article>
+      <article class="card svc pop" data-anim="tilt">
+        <div class="svc-icon" aria-hidden="true">✨</div>
+        <h3>Concrete Clean &amp; Seal</h3>
+        <p>Protect your concrete before winter. <i>Salts can eat away at the face of your concrete over the winter.</i></p>
+      </article>
+      <article class="card svc pop" data-anim="grow">
+        <div class="svc-icon" aria-hidden="true">🔨</div>
+        <h3>Handyman</h3>
+        <p>Home repairs and small maintenance. When the snow stops the outside work, we offer our handyman services.</p>
+      </article>
+      <article class="card svc pop" data-anim="grow">
+        <div class="svc-icon" aria-hidden="true">🌳</div>
+        <h3>Landscape &amp; Masonry</h3>
+        <p>Landscape and masonry work, plus more around your property. <i>Ask us about transforming your yard!</i></p>
+      </article>
+    </div>
+    <p class="note pop" data-anim="rise">Our photos also show flooring and trim work, block-wall work, shed pads and shed installs, and garage demolition. More services and pricing: <mark>[Owner to confirm]</mark></p>
+  </div>
+</section>
+
+<!-- ============ 3. ABOUT / WHY US ============ -->
+<section class="section section-alt" id="about">
+  <div class="wrap about-grid">
+    <div class="about-photos">
+      <figure class="photo photo-tilt-l pop" data-anim="swing">
+        <img src="assets/img/crew-golf-cart.webp" alt="Two Valley Gap Services crew members in matching blue shirts" loading="lazy" width="1200" height="900">
+      </figure>
+      <figure class="photo photo-tilt-r pop" data-anim="swing">
+        <img src="assets/img/tall-grass-crew.webp" alt="Crew member flexing in front of tall ornamental grasses beside a covered pool" loading="lazy" width="800" height="1067">
+      </figure>
+      <figure class="family-card pop" data-anim="bounce">
+        <img src="assets/img/family-illustration.webp" alt="Illustration of the owner with his family in front of his black GMC dump truck with the Valley Gap Services logo" loading="lazy" width="600" height="600">
+        <figcaption>The Valley Gap family</figcaption>
+      </figure>
+    </div>
+    <div class="about-copy">
+      <header class="sec-head left pop" data-anim="rise">
+        <p class="kicker">Why us</p>
+        <h2>Local, Family-Minded &amp; Proud of Our Work</h2>
+      </header>
+      <blockquote class="quote pop" data-anim="tilt">
+        <p>“My 3 reasons I work my butt off every day! … Even when I thought I was about to lose it all after breaking my femur last season, you all reached out to check on me and had me back as soon as I was able to work again. I hope to see you all again next season and meet many new faces along the way!”</p>
+        <footer>Valley Gap Services LLC, on Facebook</footer>
+      </blockquote>
+      <ul class="why-list">
+        <li class="pop" data-anim="bounce"><b>Est. 2021</b><span>Serving the Lehigh Valley and surrounding areas.</span></li>
+        <li class="pop" data-anim="bounce"><b>Neighborhood Favorite</b><span>Voted a Nextdoor Neighborhood Favorite in 2024 and 2025.</span></li>
+        <li class="pop" data-anim="bounce"><b>One call for more</b><span>Lawn care, cleanup, concrete and handyman work from one local crew.</span></li>
+        <li class="pop" data-anim="bounce"><b>Delivered with pride</b><span>“Quick service, great prices, delivered with pride!”</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="discounts">
+      <h3 class="disc-title pop" data-anim="grow">Discounts &amp; Offers</h3>
+      <div class="disc-grid">
+        <div class="disc pop" data-anim="bounce"><span class="disc-emoji" aria-hidden="true">👵</span><b>Senior Discounts</b></div>
+        <div class="disc pop" data-anim="bounce"><span class="disc-emoji" aria-hidden="true">🚒</span><b>First Responder Discounts</b></div>
+        <div class="disc pop" data-anim="bounce"><span class="disc-emoji" aria-hidden="true">🐦</span><b>Early Bird Discounts</b><small>for fall cleanup</small></div>
+        <div class="disc disc-big pop" data-anim="grow"><span class="disc-pct">20%<small>OFF</small></span><b>Select services</b><small>excluding mowing</small></div>
+      </div>
+      <p class="note light pop" data-anim="rise">“Call or text today and ask about our many discounts for seniors, first responders, and more!” Discount amounts: <mark>[Owner to confirm]</mark></p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 4. OUR WORK ============ -->
+<section class="section" id="work">
+  <div class="wrap">
+    <header class="sec-head pop" data-anim="rise">
+      <p class="kicker">Real jobs, real photos</p>
+      <h2>Our Work</h2>
+      <p class="sec-sub">Striped lawns, fall cleanups, concrete, sheds, demolition and interior work from our own jobs around the Lehigh Valley.</p>
+    </header>
+    <div class="ba-block">
+      <h3 class="sub-title pop" data-anim="rise">Before &amp; After <small>drag the slider</small></h3>
+      <div class="ba-grid">
+        <figure class="ba pop" data-anim="tilt" style="--pos:50%">
+          <div class="ba-stage">
+            <img class="ba-after" src="assets/img/garage-demo-after.webp" alt="After: garage torn down, block foundation walls and slab left" loading="lazy">
+            <img class="ba-before" src="assets/img/garage-demo-before.webp" alt="Before: garage being torn down, roof framing exposed" loading="lazy">
+            <span class="ba-label ba-label-b">Before</span><span class="ba-label ba-label-a">After</span>
+            <div class="ba-handle" aria-hidden="true"><span>⇔</span></div>
+            <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Garage demolition before and after slider">
+          </div>
+          <figcaption><span>Demolition</span> Garage tear-down</figcaption>
+        </figure>
+        <figure class="ba pop" data-anim="grow" style="--pos:50%">
+          <div class="ba-stage">
+            <img class="ba-after" src="assets/img/baseboard-after.webp" alt="After: quarter-round trim added along the baseboard, closing the gap at the floor" loading="lazy">
+            <img class="ba-before" src="assets/img/baseboard-before.webp" alt="Before: gap between the baseboard and the new floor" loading="lazy">
+            <span class="ba-label ba-label-b">Before</span><span class="ba-label ba-label-a">After</span>
+            <div class="ba-handle" aria-hidden="true"><span>⇔</span></div>
+            <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Baseboard trim before and after slider">
+          </div>
+          <figcaption><span>Trim &amp; Flooring</span> Baseboard gap finished with quarter-round</figcaption>
+        </figure>
+        <figure class="ba pop" data-anim="bounce" style="--pos:50%">
+          <div class="ba-stage">
+            <img class="ba-after" src="assets/img/pool-area-after.webp" alt="After: pool area with trimmed shrubs and a clean pool cover" loading="lazy">
+            <img class="ba-before" src="assets/img/pool-area-before.webp" alt="Before: pool area with overgrown shrubs and branches on the pool cover" loading="lazy">
+            <span class="ba-label ba-label-b">Before</span><span class="ba-label ba-label-a">After</span>
+            <div class="ba-handle" aria-hidden="true"><span>⇔</span></div>
+            <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Pool area cleanup before and after slider">
+          </div>
+          <figcaption><span>Fall Cleanup</span> Pool-area cleanup &amp; shrub trimming</figcaption>
+        </figure>
+      </div>
+    </div>
+
+    <h3 class="sub-title pop" data-anim="rise">Recent Projects</h3>
+    <div class="gallery">
+      <figure class="g-item g-wide pop" data-anim="grow">
+        <img src="assets/img/striped-lawn-stone-house.webp" alt="Freshly mowed lawn with crisp alternating stripes in front of a large stone house" loading="lazy">
+        <figcaption><span>Lawn Care</span> Fresh stripes at a stone-house property</figcaption>
+      </figure>
+      <figure class="g-item pop" data-anim="tilt">
+        <img src="assets/img/shed-pad-prep.webp" alt="Shed pad prepared with gravel next to an existing shed, plate compactor in front" loading="lazy">
+        <figcaption><span>Shed Pad</span> Gravel pad prep</figcaption>
+      </figure>
+      <figure class="g-item pop" data-anim="bounce">
+        <img src="assets/img/concrete-walkway-porch.webp" alt="New curved concrete walkway beside a front porch" loading="lazy">
+        <figcaption><span>Concrete</span> Curved front walkway</figcaption>
+      </figure>
+      <figure class="g-item pop" data-anim="bounce">
+        <img src="assets/img/shed-installed.webp" alt="New dark shed installed on a gravel pad beside the existing shed" loading="lazy">
+        <figcaption><span>Shed Install</span> New shed in place</figcaption>
+      </figure>
+      <figure class="g-item pop" data-anim="tilt">
+        <img src="assets/img/yard-stump-dig.webp" alt="Backyard with fallen leaves, a dug-out stump or root area, and equipment" loading="lazy">
+        <figcaption><span>Yard Work</span> Fall leaves &amp; stump removal</figcaption>
+      </figure>
+      <figure class="g-item pop" data-anim="grow">
+        <img src="assets/img/backyard-patio.webp" alt="Backyard with a round concrete patio pad, stone and mulch beds and shrubs" loading="lazy">
+        <figcaption><span>Concrete &amp; Landscape</span> Round backyard patio</figcaption>
+      </figure>
+      <figure class="g-item pop" data-anim="tilt">
+        <img src="assets/img/porch-floor-before-after.webp" alt="Before and after: covered porch floor with old slate tile on top, new smooth concrete below" loading="lazy">
+        <figcaption><span>Before &amp; After</span> Porch floor: old tile to new concrete</figcaption>
+      </figure>
+      <figure class="g-item pop" data-anim="bounce">
+        <img src="assets/img/entry-porch-before-after.webp" alt="Before and after: front entry porch with multicolor tile floor on the left, new concrete floor on the right" loading="lazy">
+        <figcaption><span>Before &amp; After</span> Front entry floor</figcaption>
+      </figure>
+      <figure class="g-item pop" data-anim="grow">
+        <img src="assets/img/block-wall-work.webp" alt="Basement or garage interior with block walls, exposed ceiling joists, and a worker in an orange hoodie" loading="lazy">
+        <figcaption><span>Interior</span> Block-wall work in progress</figcaption>
+      </figure>
+      <figure class="g-item pop" data-anim="tilt">
+        <img src="assets/img/concrete-walkway-side.webp" alt="Freshly poured concrete walkway along the side of a house" loading="lazy">
+        <figcaption><span>Concrete</span> New side walkway</figcaption>
+      </figure>
+      <figure class="g-item pop" data-anim="bounce">
+        <img src="assets/img/room-prep-flooring.webp" alt="Room prepped for flooring with tape lines on the subfloor and tools" loading="lazy">
+        <figcaption><span>Flooring</span> Room prep &amp; flooring in progress</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 5. REVIEWS ============ -->
+<section class="section section-alt" id="reviews">
+  <div class="wrap">
+    <header class="sec-head pop" data-anim="rise">
+      <p class="kicker">Neighbors recommend us</p>
+      <h2>Reviews</h2>
+    </header>
+    <div class="reviews-grid">
+      <article class="review pop" data-anim="tilt">
+        <div class="review-stars" aria-label="Nextdoor recommendation">👍 Nextdoor recommendation</div>
+        <blockquote>“I'd like to thank Valley Gap Services LLC for their help pouring and finishing our new front sidewalk! Would highly recommend!”</blockquote>
+        <footer><b>M. N.</b> · Walnutport, PA · Sep 29, 2026 · <a href="https://nextdoor.com/pages/valley-gap-services-llc-slatington-pa/" target="_blank" rel="noopener">Nextdoor</a></footer>
+      </article>
+      <article class="review review-award pop" data-anim="bounce">
+        <div class="trophy" aria-hidden="true">🏆</div>
+        <h3>Neighborhood Favorite</h3>
+        <p class="award-years"><span>2024</span><span>2025</span></p>
+        <p>Voted a Nextdoor Neighborhood Favorite two years in a row, with <b>32 faves</b> from neighbors.</p>
+        <a class="btn btn-ghost small" href="https://nextdoor.com/pages/valley-gap-services-llc-slatington-pa/" target="_blank" rel="noopener">See us on Nextdoor</a>
+      </article>
+      <article class="review pop" data-anim="grow">
+        <div class="review-stars" aria-label="Five stars">★★★★★</div>
+        <blockquote>“5 stars rating – see client testimonies on our Facebook!”</blockquote>
+        <footer>From the Valley Gap Services promo flyer · <a href="https://www.facebook.com/valleygapservices" target="_blank" rel="noopener">Facebook</a></footer>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 6. SERVICE AREA ============ -->
+<section class="section" id="area">
+  <div class="wrap area-grid">
+    <div class="area-copy">
+      <header class="sec-head left pop" data-anim="rise">
+        <p class="kicker">Where we work</p>
+        <h2>Service Area</h2>
+      </header>
+      <p class="area-lead pop" data-anim="rise">Based in Slatington, PA, serving the <b>Lehigh Valley and surrounding areas</b>. Small or large yards, we've got you covered!</p>
+      <ul class="towns">
+        <li class="pop" data-anim="bounce">Slatington</li>
+        <li class="pop" data-anim="bounce">Walnutport</li>
+        <li class="pop" data-anim="bounce">Northampton</li>
+        <li class="pop" data-anim="bounce">Macungie</li>
+        <li class="pop" data-anim="bounce">Lehigh Valley</li>
+      </ul>
+      <p class="note pop" data-anim="rise">Not sure if you're in our area? Give us a call or text. Full town list: <mark>[Owner to confirm]</mark></p>
+    </div>
+    <figure class="photo area-photo pop" data-anim="swing">
+      <img src="assets/img/striped-lawn-stone-house.webp" alt="Striped, freshly mowed lawn at a large stone house" loading="lazy" width="1600" height="1200">
+    </figure>
+  </div>
+</section>
+
+<!-- ============ 7. CONTACT ============ -->
+<section class="section section-contact" id="contact">
+  <div class="wrap">
+    <div class="contact-card pop" data-anim="grow">
+      <img class="contact-logo" src="assets/img/logo-official.webp" alt="Valley Gap Services LLC official logo" loading="lazy" width="200" height="200">
+      <p class="kicker">Get in touch</p>
+      <h2>Ready for a Fresh-Cut Yard?</h2>
+      <p class="contact-lead">Call, text or email us today. We'd love to add you to our route!</p>
+      <div class="contact-actions">
+        <a class="cbtn pop" data-anim="bounce" href="tel:+14843509466"><span aria-hidden="true">📞</span><small>Call</small><b>(484) 350-9466</b></a>
+        <a class="cbtn pop" data-anim="bounce" href="sms:+14843509466"><span aria-hidden="true">💬</span><small>Text</small><b>(484) 350-9466</b></a>
+        <a class="cbtn pop" data-anim="bounce" href="mailto:valleygapservices@gmail.com"><span aria-hidden="true">✉️</span><small>Email</small><b>valleygapservices@gmail.com</b></a>
+      </div>
+      <p class="contact-meta">WhatsApp available at the same number · Hours: <mark>[Owner to confirm]</mark></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <img src="assets/img/logo-official.webp" alt="Valley Gap Services LLC logo" width="90" height="90" loading="lazy">
+      <div><b>Valley Gap Services LLC</b><br>Quality Solutions, Delivered With Pride!<br>Est. 2021</div>
+    </div>
+    <div>
+      <b>Contact</b><br>
+      <a href="tel:+14843509466">(484) 350-9466</a><br>
+      <a href="mailto:valleygapservices@gmail.com">valleygapservices@gmail.com</a><br>
+      1260 Oakhurst Drive, Slatington, PA 18080
+    </div>
+    <div>
+      <b>Follow us</b><br>
+      <a href="https://www.facebook.com/valleygapservices" target="_blank" rel="noopener">Facebook</a><br>
+      <a href="https://nextdoor.com/pages/valley-gap-services-llc-slatington-pa/" target="_blank" rel="noopener">Nextdoor</a>
+    </div>
+  </div>
+  <p class="copy">© <span id="year">2026</span> Valley Gap Services LLC · Slatington, PA</p>
+</footer>
+
+<!-- Mobile sticky call bar -->
+<div class="callbar" aria-label="Quick contact">
+  <a href="tel:+14843509466">📞 Call</a>
+  <a href="sms:+14843509466">💬 Text</a>
+  <a href="mailto:valleygapservices@gmail.com">✉️ Email</a>
+</div>
+
+<script src="assets/js/field.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>
